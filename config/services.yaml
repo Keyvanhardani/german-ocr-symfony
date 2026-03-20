@@ -1,0 +1,32 @@
+services:
+    german_ocr.client:
+        class: GermanOcr\SymfonyBundle\Client\GermanOcrClient
+        arguments:
+            $httpClient: '@http_client'
+            $apiKey: '%german_ocr.api_key%'
+            $apiSecret: '%german_ocr.api_secret%'
+            $baseUrl: '%german_ocr.base_url%'
+            $defaultModel: '%german_ocr.default_model%'
+            $defaultOutputFormat: '%german_ocr.default_output_format%'
+            $pollingInterval: '%german_ocr.polling.interval%'
+            $pollingTimeout: '%german_ocr.polling.timeout%'
+
+    GermanOcr\SymfonyBundle\Client\GermanOcrClient:
+        alias: german_ocr.client
+        public: true
+
+    german_ocr.command.process_document:
+        class: GermanOcr\SymfonyBundle\Command\ProcessDocumentCommand
+        arguments:
+            $client: '@german_ocr.client'
+        tags:
+            - { name: console.command }
+
+    german_ocr.message_handler.process_document:
+        class: GermanOcr\SymfonyBundle\Message\ProcessDocumentHandler
+        arguments:
+            $client: '@german_ocr.client'
+            $eventDispatcher: '@event_dispatcher'
+            $logger: '@?logger'
+        tags:
+            - { name: messenger.message_handler }

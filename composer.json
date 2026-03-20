@@ -1,0 +1,51 @@
+{
+    "name": "german-ocr/symfony-bundle",
+    "description": "Symfony bundle for the German-OCR API — document analysis, OCR, and privacy features.",
+    "type": "symfony-bundle",
+    "license": "MIT",
+    "keywords": ["symfony", "ocr", "german-ocr", "document-analysis", "pdf", "invoice"],
+    "homepage": "https://github.com/german-ocr/symfony-bundle",
+    "authors": [
+        {
+            "name": "German-OCR",
+            "email": "info@german-ocr.de"
+        }
+    ],
+    "require": {
+        "php": ">=8.1",
+        "symfony/framework-bundle": "^6.4 || ^7.0",
+        "symfony/http-client": "^6.4 || ^7.0",
+        "symfony/messenger": "^6.4 || ^7.0",
+        "symfony/console": "^6.4 || ^7.0",
+        "symfony/dependency-injection": "^6.4 || ^7.0",
+        "symfony/config": "^6.4 || ^7.0",
+        "symfony/event-dispatcher": "^6.4 || ^7.0",
+        "symfony/mime": "^6.4 || ^7.0"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^10.0 || ^11.0",
+        "symfony/phpunit-bridge": "^6.4 || ^7.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "GermanOcr\\SymfonyBundle\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "GermanOcr\\SymfonyBundle\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "extra": {
+        "symfony": {
+            "recipes": {
+                "german-ocr/symfony-bundle": "1.0"
+            }
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
